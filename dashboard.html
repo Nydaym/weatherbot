@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WeatherBet v2 Dashboard</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+:root {
+  --bg: #07090d;
+  --panel: #10151d;
+  --panel-2: #151c26;
+  --line: #263241;
+  --text: #e8eef7;
+  --muted: #8a98aa;
+  --green: #47d18c;
+  --red: #ff5c74;
+  --yellow: #f1c84b;
+  --blue: #6aa7ff;
+  --shadow: rgba(0, 0, 0, .28);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background: var(--bg);
+}
+.wrap { max-width: 1440px; margin: 0 auto; padding: 24px; }
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+.brand h1 { margin: 0; font-size: 24px; line-height: 1.1; letter-spacing: 0; }
+.brand p { margin: 7px 0 0; color: var(--muted); font-size: 13px; }
+.status { text-align: right; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--green);
+  background: rgba(71, 209, 140, .08);
+  font-size: 12px;
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.grid { display: grid; gap: 14px; }
+.stats { grid-template-columns: repeat(6, minmax(0, 1fr)); margin-bottom: 14px; }
+.stat, .panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 12px 30px var(--shadow);
+}
+.stat { padding: 15px; min-width: 0; }
+.label { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+.value { margin-top: 7px; font-size: 24px; font-weight: 720; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sub { margin-top: 4px; color: var(--muted); font-size: 12px; }
+.green { color: var(--green); }
+.red { color: var(--red); }
+.yellow { color: var(--yellow); }
+.blue { color: var(--blue); }
+.main { grid-template-columns: minmax(0, 1.35fr) minmax(360px, .65fr); align-items: start; }
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 15px;
+  border-bottom: 1px solid var(--line);
+}
+.panel-title { margin: 0; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.panel-body { padding: 15px; }
+.chart-wrap { height: 260px; }
+.table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.table th, .table td { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.table th { color: var(--muted); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+.scroll { max-height: 430px; overflow: auto; }
+.row-title { font-weight: 650; }
+.row-meta { color: var(--muted); font-size: 12px; margin-top: 3px; }
+.tag { display: inline-flex; padding: 3px 7px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+.empty {
+  min-height: 118px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  text-align: center;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  padding: 18px;
+}
+.split { grid-template-columns: 1fr 1fr; margin-top: 14px; }
+.error {
+  display: none;
+  margin-bottom: 14px;
+  padding: 14px 16px;
+  border: 1px solid rgba(241, 200, 75, .35);
+  border-radius: 8px;
+  color: var(--yellow);
+  background: rgba(241, 200, 75, .08);
+  font-size: 13px;
+  line-height: 1.6;
+}
+code { color: var(--text); background: rgba(255,255,255,.06); border: 1px solid var(--line); border-radius: 4px; padding: 2px 5px; }
+@media (max-width: 1060px) {
+  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .main, .split { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .wrap { padding: 16px; }
+  .top { flex-direction: column; }
+  .status { text-align: left; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .value { font-size: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <h1>WeatherBet v2 Dashboard</h1>
+      <p>Reads paper-trading state from <code>data/state.json</code> and market snapshots from <code>data/market_index.json</code>.</p>
+    </div>
+    <div class="status">
+      <div class="pill"><span class="dot"></span><span id="statusText">Loading</span></div>
+      <div id="updatedAt">-</div>
+    </div>
+  </header>
+
+  <div class="error" id="errorBox">
+    Dashboard data is not available yet. Generate v2 state first, then serve this folder over HTTP so the browser can fetch JSON files.
+  </div>
+
+  <section class="grid stats">
+    <div class="stat"><div class="label">Balance</div><div class="value" id="balance">$0.00</div><div class="sub">paper USDC</div></div>
+    <div class="stat"><div class="label">Total PnL</div><div class="value" id="pnl">$0.00</div><div class="sub" id="returnPct">0.0%</div></div>
+    <div class="stat"><div class="label">Open</div><div class="value blue" id="openCount">0</div><div class="sub">positions</div></div>
+    <div class="stat"><div class="label">Resolved</div><div class="value" id="resolvedCount">0</div><div class="sub">markets</div></div>
+    <div class="stat"><div class="label">Win Rate</div><div class="value yellow" id="winRate">0%</div><div class="sub" id="winsLosses">0W / 0L</div></div>
+    <div class="stat"><div class="label">Peak</div><div class="value" id="peakBalance">$0.00</div><div class="sub">balance high</div></div>
+  </section>
+
+  <main class="grid main">
+    <section class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">Balance Curve</h2>
+        <span class="tag" id="marketCount">0 markets</span>
+      </div>
+      <div class="panel-body">
+        <div class="chart-wrap"><canvas id="balanceChart"></canvas></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">Open Positions</h2>
+        <span class="tag" id="unrealizedTag">$0.00 unrealized</span>
+      </div>
+      <div class="panel-body scroll" id="positions"></div>
+    </section>
+  </main>
+
+  <section class="grid split">
+    <section class="panel">
+      <div class="panel-head"><h2 class="panel-title">Recent Markets</h2><span class="tag">latest snapshots</span></div>
+      <div class="panel-body scroll" id="markets"></div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2 class="panel-title">Resolved Trades</h2><span class="tag">closed outcomes</span></div>
+      <div class="panel-body scroll" id="resolved"></div>
+    </section>
+  </section>
+</div>
+
+<script>
+const fmtMoney = value => `$${Number(value || 0).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+const fmtPct = value => `${Number(value || 0).toFixed(1)}%`;
+let chart;
+
+async function fetchJson(path) {
+  const response = await fetch(`${path}?t=${Date.now()}`);
+  if (!response.ok) throw new Error(path);
+  return response.json();
+}
+
+async function loadMarkets() {
+  const index = await fetchJson('data/market_index.json');
+  const entries = Array.isArray(index.markets) ? index.markets : [];
+  const files = await Promise.all(entries.map(item => fetchJson(item.path).catch(() => null)));
+  return files.filter(Boolean);
+}
+
+function latestPrice(market) {
+  const pos = market.position;
+  if (!pos) return null;
+  const outcome = (market.all_outcomes || []).find(item => item.market_id === pos.market_id);
+  return outcome ? Number(outcome.price || outcome.bid || pos.entry_price) : Number(pos.entry_price);
+}
+
+function renderStats(state, markets) {
+  const start = Number(state.starting_balance || state.balance || 0);
+  const balance = Number(state.balance || 0);
+  const pnl = balance - start;
+  const wins = Number(state.wins || 0);
+  const losses = Number(state.losses || 0);
+  const total = wins + losses;
+  const open = markets.filter(m => m.position && m.position.status === 'open');
+  const resolved = markets.filter(m => m.status === 'resolved' && m.pnl !== null && m.pnl !== undefined);
+
+  document.getElementById('balance').textContent = fmtMoney(balance);
+  document.getElementById('pnl').textContent = fmtMoney(pnl);
+  document.getElementById('pnl').className = `value ${pnl >= 0 ? 'green' : 'red'}`;
+  document.getElementById('returnPct').textContent = start ? fmtPct((pnl / start) * 100) : '0.0%';
+  document.getElementById('openCount').textContent = open.length;
+  document.getElementById('resolvedCount').textContent = resolved.length;
+  document.getElementById('winRate').textContent = total ? `${Math.round((wins / total) * 100)}%` : '0%';
+  document.getElementById('winsLosses').textContent = `${wins}W / ${losses}L`;
+  document.getElementById('peakBalance').textContent = fmtMoney(state.peak_balance || balance);
+  document.getElementById('marketCount').textContent = `${markets.length} markets`;
+}
+
+function renderPositions(markets) {
+  const open = markets.filter(m => m.position && m.position.status === 'open')
+    .sort((a, b) => `${a.date}`.localeCompare(`${b.date}`));
+  let unrealized = 0;
+  const rows = open.map(m => {
+    const pos = m.position;
+    const price = latestPrice(m);
+    const pnl = price === null ? 0 : (price - Number(pos.entry_price)) * Number(pos.shares);
+    unrealized += pnl;
+    const unit = m.unit === 'F' ? 'F' : 'C';
+    return `<tr>
+      <td><div class="row-title">${m.city_name}</div><div class="row-meta">${m.date} - ${pos.bucket_low}-${pos.bucket_high}${unit}</div></td>
+      <td>${fmtMoney(pos.cost)}</td>
+      <td>$${Number(pos.entry_price).toFixed(3)}</td>
+      <td>$${Number(price || pos.entry_price).toFixed(3)}</td>
+      <td class="${pnl >= 0 ? 'green' : 'red'}">${fmtMoney(pnl)}</td>
+    </tr>`;
+  }).join('');
+  document.getElementById('unrealizedTag').textContent = `${fmtMoney(unrealized)} unrealized`;
+  document.getElementById('positions').innerHTML = rows
+    ? `<table class="table"><thead><tr><th>Market</th><th>Cost</th><th>Entry</th><th>Now</th><th>PnL</th></tr></thead><tbody>${rows}</tbody></table>`
+    : '<div class="empty">No open positions</div>';
+}
+
+function renderMarketList(markets) {
+  const rows = markets.slice().sort((a, b) => `${b.date}`.localeCompare(`${a.date}`)).slice(0, 18).map(m => {
+    const snap = (m.forecast_snapshots || []).at(-1) || {};
+    const top = (m.market_snapshots || []).at(-1) || {};
+    return `<tr>
+      <td><div class="row-title">${m.city_name}</div><div class="row-meta">${m.date} - ${m.status}</div></td>
+      <td>${snap.best ?? '-'}</td>
+      <td>${snap.best_source || '-'}</td>
+      <td>${top.top_bucket || '-'}</td>
+      <td>${top.top_price == null ? '-' : '$' + Number(top.top_price).toFixed(3)}</td>
+    </tr>`;
+  }).join('');
+  document.getElementById('markets').innerHTML = rows
+    ? `<table class="table"><thead><tr><th>Market</th><th>Forecast</th><th>Source</th><th>Top Bucket</th><th>Price</th></tr></thead><tbody>${rows}</tbody></table>`
+    : '<div class="empty">No market snapshots yet</div>';
+}
+
+function renderResolved(markets) {
+  const rows = markets.filter(m => m.status === 'resolved' && m.pnl !== null && m.pnl !== undefined)
+    .sort((a, b) => `${b.date}`.localeCompare(`${a.date}`))
+    .map(m => {
+      const pnl = Number(m.pnl || 0);
+      const pos = m.position || {};
+      return `<tr>
+        <td><div class="row-title">${m.city_name}</div><div class="row-meta">${m.date} - ${(m.resolved_outcome || '').toUpperCase()}</div></td>
+        <td>${pos.bucket_low ?? '-'}-${pos.bucket_high ?? '-'}</td>
+        <td class="${pnl >= 0 ? 'green' : 'red'}">${fmtMoney(pnl)}</td>
+      </tr>`;
+    }).join('');
+  document.getElementById('resolved').innerHTML = rows
+    ? `<table class="table"><thead><tr><th>Market</th><th>Bucket</th><th>PnL</th></tr></thead><tbody>${rows}</tbody></table>`
+    : '<div class="empty">No resolved trades yet</div>';
+}
+
+function renderChart(state, markets) {
+  const start = Number(state.starting_balance || state.balance || 0);
+  let running = start;
+  const resolved = markets.filter(m => m.status === 'resolved' && m.pnl !== null && m.pnl !== undefined)
+    .sort((a, b) => `${a.date}`.localeCompare(`${b.date}`));
+  const labels = ['Start'];
+  const values = [start];
+  resolved.forEach(m => {
+    running += Number(m.pnl || 0);
+    labels.push(`${m.city_name} ${m.date}`);
+    values.push(Number(running.toFixed(2)));
+  });
+  const ctx = document.getElementById('balanceChart');
+  if (chart) chart.destroy();
+  chart = new Chart(ctx, {
+    type: 'line',
+    data: { labels, datasets: [{ data: values, borderColor: '#47d18c', backgroundColor: 'rgba(71, 209, 140, .12)', fill: true, tension: .35, pointRadius: 3 }] },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { ticks: { color: '#8a98aa', maxTicksLimit: 6 }, grid: { color: '#263241' } },
+        y: { ticks: { color: '#8a98aa', callback: value => `$${value}` }, grid: { color: '#263241' } }
+      }
+    }
+  });
+}
+
+async function refresh() {
+  try {
+    const [state, markets] = await Promise.all([fetchJson('data/state.json'), loadMarkets()]);
+    document.getElementById('errorBox').style.display = 'none';
+    document.getElementById('statusText').textContent = 'Connected';
+    document.getElementById('updatedAt').textContent = `Updated ${new Date().toLocaleTimeString()}`;
+    renderStats(state, markets);
+    renderPositions(markets);
+    renderMarketList(markets);
+    renderResolved(markets);
+    renderChart(state, markets);
+  } catch (error) {
+    document.getElementById('errorBox').style.display = 'block';
+    document.getElementById('statusText').textContent = 'Waiting for data';
+    document.getElementById('updatedAt').textContent = String(error.message || error);
+  }
+}
+
+refresh();
+setInterval(refresh, 10000);
+</script>
+</body>
+</html>

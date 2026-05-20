@@ -1,0 +1,179 @@
+{
+  "city": "sao-paulo",
+  "city_name": "Sao Paulo",
+  "date": "2026-05-20",
+  "unit": "C",
+  "station": "SBGR",
+  "event_end_date": "2026-05-20T12:00:00Z",
+  "hours_at_discovery": 32.7,
+  "status": "open",
+  "position": null,
+  "actual_temp": null,
+  "resolved_outcome": null,
+  "pnl": null,
+  "forecast_snapshots": [
+    {
+      "ts": "2026-05-19T03:15:01.557933+00:00",
+      "horizon": "D+1",
+      "hours_left": 32.7,
+      "ecmwf": 21.0,
+      "hrrr": null,
+      "metar": null,
+      "best": 21.0,
+      "best_source": "ecmwf"
+    }
+  ],
+  "market_snapshots": [
+    {
+      "ts": "2026-05-19T03:15:01.557933+00:00",
+      "top_bucket": "21.0-21.0C",
+      "top_price": 0.29
+    }
+  ],
+  "all_outcomes": [
+    {
+      "question": "Will the highest temperature in Sao Paulo be 16°C or below on May 20?",
+      "market_id": "2289583",
+      "range": [
+        -999.0,
+        16.0
+      ],
+      "bid": 0.0265,
+      "ask": 0.9735,
+      "price": 0.0265,
+      "spread": 0.947,
+      "volume": 42.0
+    },
+    {
+      "question": "Will the highest temperature in Sao Paulo be 17°C on May 20?",
+      "market_id": "2289584",
+      "range": [
+        17.0,
+        17.0
+      ],
+      "bid": 0.11,
+      "ask": 0.89,
+      "price": 0.11,
+      "spread": 0.78,
+      "volume": 64.0
+    },
+    {
+      "question": "Will the highest temperature in Sao Paulo be 18°C on May 20?",
+      "market_id": "2289585",
+      "range": [
+        18.0,
+        18.0
+      ],
+      "bid": 0.133,
+      "ask": 0.867,
+      "price": 0.133,
+      "spread": 0.734,
+      "volume": 34.0
+    },
+    {
+      "question": "Will the highest temperature in Sao Paulo be 19°C on May 20?",
+      "market_id": "2289586",
+      "range": [
+        19.0,
+        19.0
+      ],
+      "bid": 0.135,
+      "ask": 0.865,
+      "price": 0.135,
+      "spread": 0.73,
+      "volume": 42.0
+    },
+    {
+      "question": "Will the highest temperature in Sao Paulo be 20°C on May 20?",
+      "market_id": "2289587",
+      "range": [
+        20.0,
+        20.0
+      ],
+      "bid": 0.14,
+      "ask": 0.86,
+      "price": 0.14,
+      "spread": 0.72,
+      "volume": 12.0
+    },
+    {
+      "question": "Will the highest temperature in Sao Paulo be 21°C on May 20?",
+      "market_id": "2289588",
+      "range": [
+        21.0,
+        21.0
+      ],
+      "bid": 0.29,
+      "ask": 0.71,
+      "price": 0.29,
+      "spread": 0.42,
+      "volume": 16.0
+    },
+    {
+      "question": "Will the highest temperature in Sao Paulo be 22°C on May 20?",
+      "market_id": "2289589",
+      "range": [
+        22.0,
+        22.0
+      ],
+      "bid": 0.22,
+      "ask": 0.78,
+      "price": 0.22,
+      "spread": 0.56,
+      "volume": 0.0
+    },
+    {
+      "question": "Will the highest temperature in Sao Paulo be 23°C on May 20?",
+      "market_id": "2289590",
+      "range": [
+        23.0,
+        23.0
+      ],
+      "bid": 0.055,
+      "ask": 0.945,
+      "price": 0.055,
+      "spread": 0.89,
+      "volume": 0.0
+    },
+    {
+      "question": "Will the highest temperature in Sao Paulo be 24°C on May 20?",
+      "market_id": "2289591",
+      "range": [
+        24.0,
+        24.0
+      ],
+      "bid": 0.025,
+      "ask": 0.975,
+      "price": 0.025,
+      "spread": 0.95,
+      "volume": 5.0
+    },
+    {
+      "question": "Will the highest temperature in Sao Paulo be 25°C on May 20?",
+      "market_id": "2289592",
+      "range": [
+        25.0,
+        25.0
+      ],
+      "bid": 0.006,
+      "ask": 0.994,
+      "price": 0.006,
+      "spread": 0.988,
+      "volume": 15.0
+    },
+    {
+      "question": "Will the highest temperature in Sao Paulo be 26°C or higher on May 20?",
+      "market_id": "2289593",
+      "range": [
+        26.0,
+        999.0
+      ],
+      "bid": 0.011,
+      "ask": 0.989,
+      "price": 0.011,
+      "spread": 0.978,
+      "volume": 310.0
+    }
+  ],
+  "created_at": "2026-05-19T03:15:04.998975+00:00"
+}

@@ -1,0 +1,174 @@
+{
+  "markets": [
+    {
+      "path": "data/markets/ankara_2026-05-20.json",
+      "city": "ankara",
+      "city_name": "Ankara",
+      "date": "2026-05-20",
+      "status": "open",
+      "has_position": false,
+      "pnl": null,
+      "updated_at": "2026-05-19T03:15:13.733235+00:00"
+    },
+    {
+      "path": "data/markets/buenos-aires_2026-05-20.json",
+      "city": "buenos-aires",
+      "city_name": "Buenos Aires",
+      "date": "2026-05-20",
+      "status": "open",
+      "has_position": false,
+      "pnl": null,
+      "updated_at": "2026-05-19T03:15:13.733235+00:00"
+    },
+    {
+      "path": "data/markets/chicago_2026-05-20.json",
+      "city": "chicago",
+      "city_name": "Chicago",
+      "date": "2026-05-20",
+      "status": "open",
+      "has_position": false,
+      "pnl": null,
+      "updated_at": "2026-05-19T03:15:13.734235+00:00"
+    },
+    {
+      "path": "data/markets/dallas_2026-05-20.json",
+      "city": "dallas",
+      "city_name": "Dallas",
+      "date": "2026-05-20",
+      "status": "open",
+      "has_position": false,
+      "pnl": null,
+      "updated_at": "2026-05-19T03:15:13.734235+00:00"
+    },
+    {
+      "path": "data/markets/london_2026-05-20.json",
+      "city": "london",
+      "city_name": "London",
+      "date": "2026-05-20",
+      "status": "open",
+      "has_position": false,
+      "pnl": null,
+      "updated_at": "2026-05-19T03:15:13.734235+00:00"
+    },
+    {
+      "path": "data/markets/lucknow_2026-05-20.json",
+      "city": "lucknow",
+      "city_name": "Lucknow",
+      "date": "2026-05-20",
+      "status": "open",
+      "has_position": false,
+      "pnl": null,
+      "updated_at": "2026-05-19T03:15:13.734235+00:00"
+    },
+    {
+      "path": "data/markets/miami_2026-05-20.json",
+      "city": "miami",
+      "city_name": "Miami",
+      "date": "2026-05-20",
+      "status": "open",
+      "has_position": false,
+      "pnl": null,
+      "updated_at": "2026-05-19T03:15:13.734235+00:00"
+    },
+    {
+      "path": "data/markets/munich_2026-05-20.json",
+      "city": "munich",
+      "city_name": "Munich",
+      "date": "2026-05-20",
+      "status": "open",
+      "has_position": false,
+      "pnl": null,
+      "updated_at": "2026-05-19T03:15:13.734235+00:00"
+    },
+    {
+      "path": "data/markets/nyc_2026-05-20.json",
+      "city": "nyc",
+      "city_name": "New York City",
+      "date": "2026-05-20",
+      "status": "open",
+      "has_position": false,
+      "pnl": null,
+      "updated_at": "2026-05-19T03:15:13.734235+00:00"
+    },
+    {
+      "path": "data/markets/paris_2026-05-20.json",
+      "city": "paris",
+      "city_name": "Paris",
+      "date": "2026-05-20",
+      "status": "open",
+      "has_position": false,
+      "pnl": null,
+      "updated_at": "2026-05-19T03:15:13.734235+00:00"
+    },
+    {
+      "path": "data/markets/sao-paulo_2026-05-20.json",
+      "city": "sao-paulo",
+      "city_name": "Sao Paulo",
+      "date": "2026-05-20",
+      "status": "open",
+      "has_position": false,
+      "pnl": null,
+      "updated_at": "2026-05-19T03:15:13.734235+00:00"
+    },
+    {
+      "path": "data/markets/seattle_2026-05-20.json",
+      "city": "seattle",
+      "city_name": "Seattle",
+      "date": "2026-05-20",
+      "status": "open",
+      "has_position": false,
+      "pnl": null,
+      "updated_at": "2026-05-19T03:15:13.735234+00:00"
+    },
+    {
+      "path": "data/markets/seoul_2026-05-20.json",
+      "city": "seoul",
+      "city_name": "Seoul",
+      "date": "2026-05-20",
+      "status": "open",
+      "has_position": false,
+      "pnl": null,
+      "updated_at": "2026-05-19T03:15:13.735234+00:00"
+    },
+    {
+      "path": "data/markets/singapore_2026-05-20.json",
+      "city": "singapore",
+      "city_name": "Singapore",
+      "date": "2026-05-20",
+      "status": "open",
+      "has_position": false,
+      "pnl": null,
+      "updated_at": "2026-05-19T03:15:13.735234+00:00"
+    },
+    {
+      "path": "data/markets/tokyo_2026-05-20.json",
+      "city": "tokyo",
+      "city_name": "Tokyo",
+      "date": "2026-05-20",
+      "status": "open",
+      "has_position": false,
+      "pnl": null,
+      "updated_at": "2026-05-19T03:15:13.735234+00:00"
+    },
+    {
+      "path": "data/markets/toronto_2026-05-20.json",
+      "city": "toronto",
+      "city_name": "Toronto",
+      "date": "2026-05-20",
+      "status": "open",
+      "has_position": false,
+      "pnl": null,
+      "updated_at": "2026-05-19T03:15:13.735234+00:00"
+    },
+    {
+      "path": "data/markets/wellington_2026-05-20.json",
+      "city": "wellington",
+      "city_name": "Wellington",
+      "date": "2026-05-20",
+      "status": "open",
+      "has_position": false,
+      "pnl": null,
+      "updated_at": "2026-05-19T03:15:13.735234+00:00"
+    }
+  ]
+}

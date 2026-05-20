@@ -1,0 +1,179 @@
+{
+  "city": "miami",
+  "city_name": "Miami",
+  "date": "2026-05-20",
+  "unit": "F",
+  "station": "KMIA",
+  "event_end_date": "2026-05-20T12:00:00Z",
+  "hours_at_discovery": 32.8,
+  "status": "open",
+  "position": null,
+  "actual_temp": null,
+  "resolved_outcome": null,
+  "pnl": null,
+  "forecast_snapshots": [
+    {
+      "ts": "2026-05-19T03:13:50.791523+00:00",
+      "horizon": "D+1",
+      "hours_left": 32.8,
+      "ecmwf": 84,
+      "hrrr": 83,
+      "metar": null,
+      "best": 83,
+      "best_source": "hrrr"
+    }
+  ],
+  "market_snapshots": [
+    {
+      "ts": "2026-05-19T03:13:50.791523+00:00",
+      "top_bucket": "86.0-87.0F",
+      "top_price": 0.365
+    }
+  ],
+  "all_outcomes": [
+    {
+      "question": "Will the highest temperature in Miami be 77°F or below on May 20?",
+      "market_id": "2289671",
+      "range": [
+        -999.0,
+        77.0
+      ],
+      "bid": 0.0145,
+      "ask": 0.9855,
+      "price": 0.0145,
+      "spread": 0.971,
+      "volume": 7.0
+    },
+    {
+      "question": "Will the highest temperature in Miami be between 78-79°F on May 20?",
+      "market_id": "2289672",
+      "range": [
+        78.0,
+        79.0
+      ],
+      "bid": 0.02,
+      "ask": 0.98,
+      "price": 0.02,
+      "spread": 0.96,
+      "volume": 10.0
+    },
+    {
+      "question": "Will the highest temperature in Miami be between 80-81°F on May 20?",
+      "market_id": "2289673",
+      "range": [
+        80.0,
+        81.0
+      ],
+      "bid": 0.025,
+      "ask": 0.975,
+      "price": 0.025,
+      "spread": 0.95,
+      "volume": 2.0
+    },
+    {
+      "question": "Will the highest temperature in Miami be between 82-83°F on May 20?",
+      "market_id": "2289674",
+      "range": [
+        82.0,
+        83.0
+      ],
+      "bid": 0.045,
+      "ask": 0.955,
+      "price": 0.045,
+      "spread": 0.91,
+      "volume": 10.0
+    },
+    {
+      "question": "Will the highest temperature in Miami be between 84-85°F on May 20?",
+      "market_id": "2289675",
+      "range": [
+        84.0,
+        85.0
+      ],
+      "bid": 0.175,
+      "ask": 0.825,
+      "price": 0.175,
+      "spread": 0.65,
+      "volume": 0.0
+    },
+    {
+      "question": "Will the highest temperature in Miami be between 86-87°F on May 20?",
+      "market_id": "2289676",
+      "range": [
+        86.0,
+        87.0
+      ],
+      "bid": 0.365,
+      "ask": 0.635,
+      "price": 0.365,
+      "spread": 0.27,
+      "volume": 30.0
+    },
+    {
+      "question": "Will the highest temperature in Miami be between 88-89°F on May 20?",
+      "market_id": "2289677",
+      "range": [
+        88.0,
+        89.0
+      ],
+      "bid": 0.265,
+      "ask": 0.735,
+      "price": 0.265,
+      "spread": 0.47,
+      "volume": 11.0
+    },
+    {
+      "question": "Will the highest temperature in Miami be between 90-91°F on May 20?",
+      "market_id": "2289678",
+      "range": [
+        90.0,
+        91.0
+      ],
+      "bid": 0.08,
+      "ask": 0.92,
+      "price": 0.08,
+      "spread": 0.84,
+      "volume": 0.0
+    },
+    {
+      "question": "Will the highest temperature in Miami be between 92-93°F on May 20?",
+      "market_id": "2289679",
+      "range": [
+        92.0,
+        93.0
+      ],
+      "bid": 0.04,
+      "ask": 0.96,
+      "price": 0.04,
+      "spread": 0.92,
+      "volume": 2.0
+    },
+    {
+      "question": "Will the highest temperature in Miami be between 94-95°F on May 20?",
+      "market_id": "2289680",
+      "range": [
+        94.0,
+        95.0
+      ],
+      "bid": 0.025,
+      "ask": 0.975,
+      "price": 0.025,
+      "spread": 0.95,
+      "volume": 2.0
+    },
+    {
+      "question": "Will the highest temperature in Miami be 96°F or higher on May 20?",
+      "market_id": "2289681",
+      "range": [
+        96.0,
+        999.0
+      ],
+      "bid": 0.0295,
+      "ask": 0.9705,
+      "price": 0.0295,
+      "spread": 0.941,
+      "volume": 2.0
+    }
+  ],
+  "created_at": "2026-05-19T03:13:54.436549+00:00"
+}

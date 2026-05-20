@@ -1,0 +1,179 @@
+{
+  "city": "nyc",
+  "city_name": "New York City",
+  "date": "2026-05-20",
+  "unit": "F",
+  "station": "KLGA",
+  "event_end_date": "2026-05-20T12:00:00Z",
+  "hours_at_discovery": 32.8,
+  "status": "open",
+  "position": null,
+  "actual_temp": null,
+  "resolved_outcome": null,
+  "pnl": null,
+  "forecast_snapshots": [
+    {
+      "ts": "2026-05-19T03:13:40.696441+00:00",
+      "horizon": "D+1",
+      "hours_left": 32.8,
+      "ecmwf": 94,
+      "hrrr": 96,
+      "metar": null,
+      "best": 96,
+      "best_source": "hrrr"
+    }
+  ],
+  "market_snapshots": [
+    {
+      "ts": "2026-05-19T03:13:40.696441+00:00",
+      "top_bucket": "92.0-93.0F",
+      "top_price": 0.195
+    }
+  ],
+  "all_outcomes": [
+    {
+      "question": "Will the highest temperature in New York City be 85°F or below on May 20?",
+      "market_id": "2289638",
+      "range": [
+        -999.0,
+        85.0
+      ],
+      "bid": 0.075,
+      "ask": 0.925,
+      "price": 0.075,
+      "spread": 0.85,
+      "volume": 10.0
+    },
+    {
+      "question": "Will the highest temperature in New York City be between 86-87°F on May 20?",
+      "market_id": "2289639",
+      "range": [
+        86.0,
+        87.0
+      ],
+      "bid": 0.065,
+      "ask": 0.935,
+      "price": 0.065,
+      "spread": 0.87,
+      "volume": 0.0
+    },
+    {
+      "question": "Will the highest temperature in New York City be between 88-89°F on May 20?",
+      "market_id": "2289640",
+      "range": [
+        88.0,
+        89.0
+      ],
+      "bid": 0.085,
+      "ask": 0.915,
+      "price": 0.085,
+      "spread": 0.83,
+      "volume": 0.0
+    },
+    {
+      "question": "Will the highest temperature in New York City be between 90-91°F on May 20?",
+      "market_id": "2289641",
+      "range": [
+        90.0,
+        91.0
+      ],
+      "bid": 0.15,
+      "ask": 0.85,
+      "price": 0.15,
+      "spread": 0.7,
+      "volume": 0.0
+    },
+    {
+      "question": "Will the highest temperature in New York City be between 92-93°F on May 20?",
+      "market_id": "2289642",
+      "range": [
+        92.0,
+        93.0
+      ],
+      "bid": 0.195,
+      "ask": 0.805,
+      "price": 0.195,
+      "spread": 0.61,
+      "volume": 0.0
+    },
+    {
+      "question": "Will the highest temperature in New York City be between 94-95°F on May 20?",
+      "market_id": "2289643",
+      "range": [
+        94.0,
+        95.0
+      ],
+      "bid": 0.145,
+      "ask": 0.855,
+      "price": 0.145,
+      "spread": 0.71,
+      "volume": 0.0
+    },
+    {
+      "question": "Will the highest temperature in New York City be between 96-97°F on May 20?",
+      "market_id": "2289644",
+      "range": [
+        96.0,
+        97.0
+      ],
+      "bid": 0.08,
+      "ask": 0.92,
+      "price": 0.08,
+      "spread": 0.84,
+      "volume": 0.0
+    },
+    {
+      "question": "Will the highest temperature in New York City be between 98-99°F on May 20?",
+      "market_id": "2289645",
+      "range": [
+        98.0,
+        99.0
+      ],
+      "bid": 0.085,
+      "ask": 0.915,
+      "price": 0.085,
+      "spread": 0.83,
+      "volume": 0.0
+    },
+    {
+      "question": "Will the highest temperature in New York City be between 100-101°F on May 20?",
+      "market_id": "2289646",
+      "range": [
+        100.0,
+        101.0
+      ],
+      "bid": 0.0305,
+      "ask": 0.9695,
+      "price": 0.0305,
+      "spread": 0.939,
+      "volume": 10.0
+    },
+    {
+      "question": "Will the highest temperature in New York City be between 102-103°F on May 20?",
+      "market_id": "2289647",
+      "range": [
+        102.0,
+        103.0
+      ],
+      "bid": 0.025,
+      "ask": 0.975,
+      "price": 0.025,
+      "spread": 0.95,
+      "volume": 7.0
+    },
+    {
+      "question": "Will the highest temperature in New York City be 104°F or higher on May 20?",
+      "market_id": "2289648",
+      "range": [
+        104.0,
+        999.0
+      ],
+      "bid": 0.005,
+      "ask": 0.995,
+      "price": 0.005,
+      "spread": 0.99,
+      "volume": 125.0
+    }
+  ],
+  "created_at": "2026-05-19T03:13:44.401690+00:00"
+}

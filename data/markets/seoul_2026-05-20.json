@@ -1,0 +1,179 @@
+{
+  "city": "seoul",
+  "city_name": "Seoul",
+  "date": "2026-05-20",
+  "unit": "C",
+  "station": "RKSI",
+  "event_end_date": "2026-05-20T12:00:00Z",
+  "hours_at_discovery": 32.8,
+  "status": "open",
+  "position": null,
+  "actual_temp": null,
+  "resolved_outcome": null,
+  "pnl": null,
+  "forecast_snapshots": [
+    {
+      "ts": "2026-05-19T03:14:31.662887+00:00",
+      "horizon": "D+1",
+      "hours_left": 32.8,
+      "ecmwf": 21.5,
+      "hrrr": null,
+      "metar": null,
+      "best": 21.5,
+      "best_source": "ecmwf"
+    }
+  ],
+  "market_snapshots": [
+    {
+      "ts": "2026-05-19T03:14:31.662887+00:00",
+      "top_bucket": "25.0-999.0C",
+      "top_price": 0.315
+    }
+  ],
+  "all_outcomes": [
+    {
+      "question": "Will the highest temperature in Seoul be 15°C or below on May 20?",
+      "market_id": "2289605",
+      "range": [
+        -999.0,
+        15.0
+      ],
+      "bid": 0.0105,
+      "ask": 0.9895,
+      "price": 0.0105,
+      "spread": 0.979,
+      "volume": 43.0
+    },
+    {
+      "question": "Will the highest temperature in Seoul be 16°C on May 20?",
+      "market_id": "2289606",
+      "range": [
+        16.0,
+        16.0
+      ],
+      "bid": 0.0105,
+      "ask": 0.9895,
+      "price": 0.0105,
+      "spread": 0.979,
+      "volume": 18.0
+    },
+    {
+      "question": "Will the highest temperature in Seoul be 17°C on May 20?",
+      "market_id": "2289607",
+      "range": [
+        17.0,
+        17.0
+      ],
+      "bid": 0.13,
+      "ask": 0.87,
+      "price": 0.13,
+      "spread": 0.74,
+      "volume": 10.0
+    },
+    {
+      "question": "Will the highest temperature in Seoul be 18°C on May 20?",
+      "market_id": "2289608",
+      "range": [
+        18.0,
+        18.0
+      ],
+      "bid": 0.155,
+      "ask": 0.845,
+      "price": 0.155,
+      "spread": 0.69,
+      "volume": 10.0
+    },
+    {
+      "question": "Will the highest temperature in Seoul be 19°C on May 20?",
+      "market_id": "2289609",
+      "range": [
+        19.0,
+        19.0
+      ],
+      "bid": 0.18,
+      "ask": 0.82,
+      "price": 0.18,
+      "spread": 0.64,
+      "volume": 10.0
+    },
+    {
+      "question": "Will the highest temperature in Seoul be 20°C on May 20?",
+      "market_id": "2289610",
+      "range": [
+        20.0,
+        20.0
+      ],
+      "bid": 0.195,
+      "ask": 0.805,
+      "price": 0.195,
+      "spread": 0.61,
+      "volume": 8.0
+    },
+    {
+      "question": "Will the highest temperature in Seoul be 21°C on May 20?",
+      "market_id": "2289611",
+      "range": [
+        21.0,
+        21.0
+      ],
+      "bid": 0.195,
+      "ask": 0.805,
+      "price": 0.195,
+      "spread": 0.61,
+      "volume": 8.0
+    },
+    {
+      "question": "Will the highest temperature in Seoul be 22°C on May 20?",
+      "market_id": "2289612",
+      "range": [
+        22.0,
+        22.0
+      ],
+      "bid": 0.3,
+      "ask": 0.7,
+      "price": 0.3,
+      "spread": 0.4,
+      "volume": 8.0
+    },
+    {
+      "question": "Will the highest temperature in Seoul be 23°C on May 20?",
+      "market_id": "2289613",
+      "range": [
+        23.0,
+        23.0
+      ],
+      "bid": 0.175,
+      "ask": 0.825,
+      "price": 0.175,
+      "spread": 0.65,
+      "volume": 14.0
+    },
+    {
+      "question": "Will the highest temperature in Seoul be 24°C on May 20?",
+      "market_id": "2289614",
+      "range": [
+        24.0,
+        24.0
+      ],
+      "bid": 0.28,
+      "ask": 0.72,
+      "price": 0.28,
+      "spread": 0.44,
+      "volume": 68.0
+    },
+    {
+      "question": "Will the highest temperature in Seoul be 25°C or higher on May 20?",
+      "market_id": "2289615",
+      "range": [
+        25.0,
+        999.0
+      ],
+      "bid": 0.315,
+      "ask": 0.685,
+      "price": 0.315,
+      "spread": 0.37,
+      "volume": 18.0
+    }
+  ],
+  "created_at": "2026-05-19T03:14:34.674061+00:00"
+}

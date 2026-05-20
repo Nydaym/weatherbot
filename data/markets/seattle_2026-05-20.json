@@ -1,0 +1,179 @@
+{
+  "city": "seattle",
+  "city_name": "Seattle",
+  "date": "2026-05-20",
+  "unit": "F",
+  "station": "KSEA",
+  "event_end_date": "2026-05-20T12:00:00Z",
+  "hours_at_discovery": 32.8,
+  "status": "open",
+  "position": null,
+  "actual_temp": null,
+  "resolved_outcome": null,
+  "pnl": null,
+  "forecast_snapshots": [
+    {
+      "ts": "2026-05-19T03:14:03.390772+00:00",
+      "horizon": "D+1",
+      "hours_left": 32.8,
+      "ecmwf": 62,
+      "hrrr": 67,
+      "metar": null,
+      "best": 67,
+      "best_source": "hrrr"
+    }
+  ],
+  "market_snapshots": [
+    {
+      "ts": "2026-05-19T03:14:03.390772+00:00",
+      "top_bucket": "68.0-999.0F",
+      "top_price": 0.37
+    }
+  ],
+  "all_outcomes": [
+    {
+      "question": "Will the highest temperature in Seattle be 49°F or below on May 20?",
+      "market_id": "2289627",
+      "range": [
+        -999.0,
+        49.0
+      ],
+      "bid": 0.012,
+      "ask": 0.988,
+      "price": 0.012,
+      "spread": 0.976,
+      "volume": 10.0
+    },
+    {
+      "question": "Will the highest temperature in Seattle be between 50-51°F on May 20?",
+      "market_id": "2289628",
+      "range": [
+        50.0,
+        51.0
+      ],
+      "bid": 0.008,
+      "ask": 0.992,
+      "price": 0.008,
+      "spread": 0.984,
+      "volume": 10.0
+    },
+    {
+      "question": "Will the highest temperature in Seattle be between 52-53°F on May 20?",
+      "market_id": "2289629",
+      "range": [
+        52.0,
+        53.0
+      ],
+      "bid": 0.008,
+      "ask": 0.992,
+      "price": 0.008,
+      "spread": 0.984,
+      "volume": 10.0
+    },
+    {
+      "question": "Will the highest temperature in Seattle be between 54-55°F on May 20?",
+      "market_id": "2289630",
+      "range": [
+        54.0,
+        55.0
+      ],
+      "bid": 0.0305,
+      "ask": 0.9695,
+      "price": 0.0305,
+      "spread": 0.939,
+      "volume": 20.0
+    },
+    {
+      "question": "Will the highest temperature in Seattle be between 56-57°F on May 20?",
+      "market_id": "2289631",
+      "range": [
+        56.0,
+        57.0
+      ],
+      "bid": 0.046,
+      "ask": 0.954,
+      "price": 0.046,
+      "spread": 0.908,
+      "volume": 20.0
+    },
+    {
+      "question": "Will the highest temperature in Seattle be between 58-59°F on May 20?",
+      "market_id": "2289632",
+      "range": [
+        58.0,
+        59.0
+      ],
+      "bid": 0.04,
+      "ask": 0.96,
+      "price": 0.04,
+      "spread": 0.92,
+      "volume": 25.0
+    },
+    {
+      "question": "Will the highest temperature in Seattle be between 60-61°F on May 20?",
+      "market_id": "2289633",
+      "range": [
+        60.0,
+        61.0
+      ],
+      "bid": 0.045,
+      "ask": 0.955,
+      "price": 0.045,
+      "spread": 0.91,
+      "volume": 1.0
+    },
+    {
+      "question": "Will the highest temperature in Seattle be between 62-63°F on May 20?",
+      "market_id": "2289634",
+      "range": [
+        62.0,
+        63.0
+      ],
+      "bid": 0.055,
+      "ask": 0.945,
+      "price": 0.055,
+      "spread": 0.89,
+      "volume": 0.0
+    },
+    {
+      "question": "Will the highest temperature in Seattle be between 64-65°F on May 20?",
+      "market_id": "2289635",
+      "range": [
+        64.0,
+        65.0
+      ],
+      "bid": 0.2,
+      "ask": 0.8,
+      "price": 0.2,
+      "spread": 0.6,
+      "volume": 25.0
+    },
+    {
+      "question": "Will the highest temperature in Seattle be between 66-67°F on May 20?",
+      "market_id": "2289636",
+      "range": [
+        66.0,
+        67.0
+      ],
+      "bid": 0.21,
+      "ask": 0.79,
+      "price": 0.21,
+      "spread": 0.58,
+      "volume": 25.0
+    },
+    {
+      "question": "Will the highest temperature in Seattle be 68°F or higher on May 20?",
+      "market_id": "2289637",
+      "range": [
+        68.0,
+        999.0
+      ],
+      "bid": 0.37,
+      "ask": 0.63,
+      "price": 0.37,
+      "spread": 0.26,
+      "volume": 45.0
+    }
+  ],
+  "created_at": "2026-05-19T03:14:08.104614+00:00"
+}

@@ -1,0 +1,2 @@
+"""WeatherBet package."""
+
